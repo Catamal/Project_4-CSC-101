@@ -1,6 +1,4 @@
-"""Convert an image into printable ASCII art."""
-
-# Projet 4, ASCII ART: Convert images into ASCII art.
+# Project 4, ASCII ART: Convert images into ASCII art.
 # 10/5/26
 # Kingsley Wickstrom
 
@@ -8,9 +6,7 @@ from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-
 ASCII_CHARS = "@%#*+=-:. "
-
 
 def img_to_ascii(image_path: str | Path, width: int = 100) -> str:
     """Convert an image to ASCII art at the requested character width."""
@@ -66,7 +62,6 @@ def main() -> None:
             print(f"Error: could not save ASCII art: {error}")
             return
         print(f"ASCII art saved to {output_path}")
-
 
 if __name__ == "__main__":
     main()
