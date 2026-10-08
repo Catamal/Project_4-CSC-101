@@ -1,25 +1,51 @@
-# Project 4, ASCII ART: Convert images into ASCII art.
+# Project 4, ASCII ART: Convert images into ASCII art. check README.md for more information.
 # 10/5/26
 # Kingsley Wickstrom
 
 from pathlib import Path
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
+# image for reading image initially
+# imageops for extra inversion feature
+# UnidentifiedImageError for extra error handler
 
-ASCII_CHARS = "@%#*+=-:. "
+ASCII_char = "@%#*+=-:. "
+proj_dir = Path(__file__).resolve().parent
+img_dir = proj_dir / "Images"
+ASCII_res_dir = proj_dir / "ASCII results"
+inv_res_dir = proj_dir / "ASCII Inverted results"
 
-def img_to_ascii(image_path: str | Path, width: int = 100) -> str:
+
+def resolve_image_path(image_name: str) -> Path:
+    """Find a named image in Images, or accept an explicit image path."""
+    requested_path = Path(image_name)
+    if requested_path.is_absolute():
+        return requested_path
+
+    if requested_path.parent != Path("."):
+        return proj_dir / requested_path
+
+    images_path = img_dir / requested_path
+    if images_path.exists():
+        return images_path
+    return proj_dir / requested_path
+
+
+def img_to_ascii(
+    image_path: str | Path, width: int = 100, invert: bool = False):
     """Convert an image to ASCII art at the requested character width."""
     with Image.open(image_path) as original:
         grayscale = original.convert("L")
+        if invert:
+            grayscale = ImageOps.invert(grayscale)
         height = max(1, round(width * grayscale.height / grayscale.width * 0.55))
         resized = grayscale.resize((width, height), Image.Resampling.LANCZOS)
 
-    pixels = list(resized.getdata())
-    last_character = len(ASCII_CHARS) - 1
+    pixels = resized.tobytes()
+    last_character = len(ASCII_char) - 1
     rows = [
         "".join(
-            ASCII_CHARS[pixel * last_character // 255]
+            ASCII_char[pixel * last_character // 255]
             for pixel in pixels[start : start + width]
         )
         for start in range(0, len(pixels), width)
@@ -28,10 +54,11 @@ def img_to_ascii(image_path: str | Path, width: int = 100) -> str:
 
 
 def main() -> None:
-    image_path = input("Enter the path to the image: ").strip()
-    if not image_path:
+    image_name = input("Enter the image filename from Images, or a path: ").strip()
+    if not image_name:
         print("Error: please enter an image path.")
         return
+    image_path = resolve_image_path(image_name)
 
     width_text = input("Enter the desired width (default: 100): ").strip()
     try:
@@ -52,11 +79,24 @@ def main() -> None:
         return
 
     print("\n" + art)
+    invert = input("Would you like to see it inverted? (y/n): ").strip().lower()
+    is_inverted = invert == "y"
+    if is_inverted:
+        try:
+            art = img_to_ascii(image_path, width, invert=True)
+        except (UnidentifiedImageError, OSError) as error:
+            print(f"Error: could not invert the image: {error}")
+            return
+        print("\nInverted version:\n" + art)
+
     save = input("Save to file? (y/n): ").strip().lower()
     if save == "y":
-        source = Path(image_path)
-        output_path = source.with_name(f"{source.stem}_asciiart.txt")
+        source = Path(image_name)
+        results_dir = inv_res_dir if is_inverted else ASCII_res_dir
+        suffix = "_inverted" if is_inverted else ""
+        output_path = results_dir / f"{source.stem}{suffix}_asciiart.txt"
         try:
+            results_dir.mkdir(parents=True, exist_ok=True)
             output_path.write_text(art + "\n", encoding="utf-8")
         except OSError as error:
             print(f"Error: could not save ASCII art: {error}")
