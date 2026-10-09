@@ -20,7 +20,7 @@ python -m pip install Pillow
 
 Put the image into the `Images` folder located inside the same directory as `Project4.py`.
 
-```text
+text
 Project_4-CSC-101/
 |- Images
 | --- doggie.jpg
@@ -28,26 +28,33 @@ Project_4-CSC-101/
 | --- photo.jpg
 |- Project4.py
 |- README.md
-```
 
-The program also accepts an explicit path. Relative paths with folders are
-resolved from the project directory, and absolute paths can point anywhere.
+The program also accepts an explicit path meaning it is able to find files with the correct directory if not specifically inside the "Images" folder. 
+
+If inside the `Image` folder you can type just the filename:
+doggie.jpg
+
+For files inside the folder you can use a relative path:
+Photos\doggie.jpg
+
+Or you can use an absolute path for its exact location:
+C:\Users\You\Pictures\doggie.jpg
 
 ## Run the program
 
-From the project directory, run:
+If running the project directory inside terminal, run:
 
-```bash
+bash
 python Project4.py
-```
+
 
 Answer the prompts:
-
-1. **Image filename or path:** If the image is in `Images`, enter its filename,
-   such as `doggie.jpg`. Otherwise, enter a path to the image.
+1. **Image filename or path:** If the image is in `Image`, enter its filename,
+   such as `doggie.jpg`. Otherwise, enter a path to the imge.
 2. **Desired width:** Enter a positive whole number for the number of
    characters across the ASCII art. Press Enter to use the default width of
    `100`. The height is scaled to roughly preserve the image proportions.
+   (Higher numbers may result in a blurrier image and vice versa)
 3. **Invert:** After the normal ASCII art is displayed, enter `y` to display
    an inverted version, or `n` to keep the normal version.
 4. **Save:** Enter `y` to save the version currently displayed, or `n` to skip
