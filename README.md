@@ -23,6 +23,7 @@ Put the image into the `Images` folder located inside the same directory as `Pro
 text
 Project_4-CSC-101/
 |- Images
+| --- cats.webp
 | --- doggie.jpg
 | --- greyscale.jpg
 | --- photo.jpg
@@ -42,11 +43,13 @@ C:\Users\You\Pictures\doggie.jpg
 
 ## Run the program
 
-If running the project directory inside terminal, run:
+Before running the program, ensure the image you're using is in one of
+these formats:
+**JPG/JPEG**, **PNG**, **GIF**, **BMP**, **TIFF**, and **WebP**
 
-bash
-python Project4.py
-
+# NOTE for .GIF: 
+# Only the first frame is printed rather than a full gif file as all
+# ASCII art is turned into a .txt file
 
 Answer the prompts:
 1. **Image filename or path:** If the image is in `Image`, enter its filename,
