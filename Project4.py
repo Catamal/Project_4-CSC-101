@@ -16,7 +16,9 @@ proj_dir = Path(__file__).resolve().parent
 # which is turned into a Path object with Path()
 # and then made absolute with .resolve()
 # with .parent returning the parent directory
-img_dir = proj_dir / "Images"
+img_dir = proj_dir / "Images" # all these 
+# / operations create paths relative to the 
+# proj_dir, the folder of this project
 ASCII_res_dir = proj_dir / "ASCII results"
 inv_res_dir = proj_dir / "ASCII Inverted results"
 
