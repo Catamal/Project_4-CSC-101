@@ -10,7 +10,12 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 # UnidentifiedImageError for extra error handler
 
 ASCII_char = "@%#*+=-:. "
-proj_dir = Path(__file__).resolve().parent
+proj_dir = Path(__file__).resolve().parent 
+# This one needs a bit of explanation:
+# _file_ is the path to the current Python file
+# which is turned into a Path object with Path()
+# and then made absolute with .resolve()
+# with .parent returning the parent directory
 img_dir = proj_dir / "Images"
 ASCII_res_dir = proj_dir / "ASCII results"
 inv_res_dir = proj_dir / "ASCII Inverted results"
