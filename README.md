@@ -20,20 +20,16 @@ python -m pip install Pillow
 
 Put the image into the `Images` folder located inside the same directory as `Project4.py`.
 
+```
 Project_4-CSC-101/
 ├── Images/
-
 │   ├── cats.webp
-
 │   ├── doggie.jpg
-
 │   ├── greyscale.jpg
-
 │   └── photo.jpg
-
 ├── Project4.py
-
 └── README.md
+```
 
 The program also accepts an explicit path meaning it is able to find files with the correct directory if not specifically inside the "Images" folder. 
 
