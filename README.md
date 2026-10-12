@@ -22,11 +22,17 @@ Put the image into the `Images` folder located inside the same directory as `Pro
 
 Project_4-CSC-101/
 ├── Images/
+
 │   ├── cats.webp
+
 │   ├── doggie.jpg
+
 │   ├── greyscale.jpg
+
 │   └── photo.jpg
+
 ├── Project4.py
+
 └── README.md
 
 The program also accepts an explicit path meaning it is able to find files with the correct directory if not specifically inside the "Images" folder. 
@@ -44,7 +50,7 @@ C:\Users\You\Pictures\doggie.jpg
 
 This program has been tested to work for **JPG/JPEG** and **WebP**
 althought it should work with:
-, **PNG**, **GIF**, **BMP**, **TIFF** 
+**PNG**, **GIF**, **BMP**, **TIFF** 
 
 ## NOTE for .GIF: 
 Only the first frame would be printed rather than a full gif file as all ASCII art is turned into a .txt file
