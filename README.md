@@ -1,4 +1,11 @@
-# Project 4: ASCII Art Maker
+<!-- This is how you make comments on .md files -->
+<!-- ## makes a big title -->
+<!-- # makes a smaller title -->
+<!-- ``` makes a block code ``` -->
+<!-- ` makes a smaller block code (inline) -->
+<!-- ** makes the text bold ** -->
+
+# Project 4: ASCII Art Maker 
 
 This program converts an image into text-based ASCII art. It turns the image
 into grayscale, resizes it to a chosen character width, and maps pixel
