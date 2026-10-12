@@ -43,12 +43,12 @@ C:\Users\You\Pictures\doggie.jpg
 
 ## Run the program
 
-Before running the program, ensure the image you're using is in one of
-these formats:
-**JPG/JPEG**, **PNG**, **GIF**, **BMP**, **TIFF**, and **WebP**
+This program has been tested to work for **JPG/JPEG** and **WebP**
+althought it should work with:
+, **PNG**, **GIF**, **BMP**, **TIFF** 
 
 # NOTE for .GIF: 
-# Only the first frame is printed rather than a full gif file as all
+# Only the first frame would be printed rather than a full gif file as all
 # ASCII art is turned into a .txt file
 
 Answer the prompts:
