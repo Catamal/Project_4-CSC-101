@@ -20,15 +20,14 @@ python -m pip install Pillow
 
 Put the image into the `Images` folder located inside the same directory as `Project4.py`.
 
-text
 Project_4-CSC-101/
-|- Images
-| --- cats.webp
-| --- doggie.jpg
-| --- greyscale.jpg
-| --- photo.jpg
-|- Project4.py
-|- README.md
+├── Images/
+│   ├── cats.webp
+│   ├── doggie.jpg
+│   ├── greyscale.jpg
+│   └── photo.jpg
+├── Project4.py
+└── README.md
 
 The program also accepts an explicit path meaning it is able to find files with the correct directory if not specifically inside the "Images" folder. 
 
@@ -47,9 +46,8 @@ This program has been tested to work for **JPG/JPEG** and **WebP**
 althought it should work with:
 , **PNG**, **GIF**, **BMP**, **TIFF** 
 
-# NOTE for .GIF: 
-# Only the first frame would be printed rather than a full gif file as all
-# ASCII art is turned into a .txt file
+## NOTE for .GIF: 
+Only the first frame would be printed rather than a full gif file as all ASCII art is turned into a .txt file
 
 Answer the prompts:
 1. **Image filename or path:** If the image is in `Image`, enter its filename,
